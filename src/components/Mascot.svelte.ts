@@ -3,15 +3,28 @@ const EYE_CLOSED = " ̌";
 const MOUTH_CLOSED = "ᵕ";
 const MOUTH_OPEN = "·";
 
-const YAWN = [
-  { face: "(-o-)", ms: 1000 },
-  { face: "(-O-)", ms: 1000 },
-  { face: "(-o-)💤", ms: 1000 },
-  { face: "(-_-)", ms: 1000 },
-];
+const IDLE_ANIMATIONS: Record<string, { face: string; ms: number }[]> = {
+  yawn: [
+    { face: "(-o-)", ms: 1000 },
+    { face: "(-O-)", ms: 1000 },
+    { face: "(-o-)💤", ms: 1000 },
+    { face: "(-_-)", ms: 1000 },
+  ],
+  lookAround: [
+    { face: "(¬_¬)", ms: 500 },
+    { face: "(⌐_⌐)", ms: 500 },
+    { face: "(¬_¬)", ms: 500 },
+    { face: "(⌐_⌐)", ms: 500 },
+  ],
+  whistle: [
+    { face: "(˘з˘)♪", ms: 1000 },
+    { face: "(˘з˘)🎵", ms: 1000 },
+    { face: "(˘з˘)♪", ms: 1000 },
+  ],
+};
 
 function randomInterval(min: number, max: number) {
-  return min + Math.random() * (max - min);
+  return Math.floor(min + Math.random() * (max - min));
 }
 
 function sleep(ms: number, signal: AbortSignal) {
@@ -71,7 +84,7 @@ export class Mascot {
         this.faceOverride = "";
         this.mouth = MOUTH_CLOSED;
         this.idleTicket = setTimeout(
-          () => this.yawn(),
+          () => this.idle(),
           randomInterval(5000, 10000),
         );
       }
@@ -90,11 +103,16 @@ export class Mascot {
     }
   }
 
-  yawn() {
-    return this.startAct((signal: AbortSignal) => this.#yawn(signal));
+  idle() {
+    return this.startAct((signal: AbortSignal) => this.#idle(signal));
   }
-  async #yawn(signal: AbortSignal) {
-    for (let elem of YAWN) {
+  async #idle(signal: AbortSignal) {
+    const animations = Object.keys(IDLE_ANIMATIONS);
+    const chosenAnimationName =
+      animations[randomInterval(0, animations.length)];
+    const chosenAnimation = IDLE_ANIMATIONS[chosenAnimationName];
+
+    for (let elem of chosenAnimation) {
       this.faceOverride = elem.face;
       await sleep(elem.ms, signal);
     }
