@@ -3,12 +3,24 @@ import type { Mascot } from "./Mascot.svelte.ts";
 type DialogueNode = { text: string; options: DialogueOption[] };
 type DialogueOption = { label: string; next: string };
 
+let today = new Date();
+let curHr = today.getHours();
+let timeOfDay = null;
+
+if (curHr < 12) {
+  timeOfDay = "morning";
+} else if (curHr < 18) {
+  timeOfDay = "afternoon";
+} else {
+  timeOfDay = "evening";
+}
+
 export const DEFAULT_DIALOGUE: Record<string, DialogueNode> = {
   start: {
-    text: "Hey! Just testing this thing out.",
+    text: `Good ${timeOfDay}! Welcome to my website. Are you here for business or leisure?`,
     options: [
-      { label: "Go to question", next: "question" },
-      { label: "Go to meme", next: "meme" },
+      { label: "business", next: "question" },
+      { label: "leisure", next: "meme" },
     ],
   },
   meme: {

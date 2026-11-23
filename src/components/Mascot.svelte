@@ -14,30 +14,28 @@
   });
 </script>
 
-<div class="flex gap-8">
-  <pre class="font-mono text-3xl font-bold">{mascot.currentFace}</pre>
-  <div>
-    <p>{mascot.currentDialogueLine}</p>
-    {#if !mascot.isSpeaking}
-      {#each dialogue.currDialogueNode.options as option}
-        <button
-          onclick={() => dialogue.goTo(option.next)}
-          class="block text-blue-500 underline hover:cursor-pointer"
-        >
-          > {option.label}</button
-        >
-      {/each}
+<pre class="font-mono text-3xl font-bold">{mascot.currentFace}</pre>
+<div class="pt-4">
+  <p>{mascot.currentDialogueLine}</p>
+  {#if !mascot.isSpeaking}
+    {#each dialogue.currDialogueNode.options as option}
+      <button
+        onclick={() => dialogue.goTo(option.next)}
+        class="block text-blue-500 underline hover:cursor-pointer"
+      >
+        > {option.label}</button
+      >
+    {/each}
 
-      {#if dialogue.dialogueHistory.length > 0}
-        <button
-          onclick={() => dialogue.goBack()}
-          class="block text-gray-500 underline hover:cursor-pointer"
-        >
-          > back</button
-        >
-      {/if}
+    {#if dialogue.dialogueHistory.length > 0}
+      <button
+        onclick={() => dialogue.goBack()}
+        class="block text-gray-500 underline hover:cursor-pointer"
+      >
+        > back</button
+      >
     {/if}
-  </div>
+  {/if}
 </div>
 
 <!-- <button onclick={() => mascot.say("testing! does this work?")}>talk</button> -->
