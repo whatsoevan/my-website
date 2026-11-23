@@ -33,6 +33,7 @@ export class Mascot {
   mouth = $state("ᵕ");
   faceOverride = $state("");
   currentDialogueLine = $state("");
+  isSpeaking = $state(false);
 
   currentFace = $derived(
     this.faceOverride
@@ -126,6 +127,7 @@ export class Mascot {
 
   async #say(str: string, signal: AbortSignal) {
     this.currentDialogueLine = "";
+    this.isSpeaking = true;
     for (let char of str) {
       if (/[.,?!;:]/.test(char)) {
         this.currentDialogueLine += char;
@@ -137,5 +139,6 @@ export class Mascot {
         await sleep(40, signal);
       }
     }
+    this.isSpeaking = false;
   }
 }
