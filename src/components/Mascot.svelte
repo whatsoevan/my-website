@@ -18,14 +18,23 @@
 <div class="pt-4">
   <p>{mascot.currentDialogueLine}</p>
   {#if !mascot.isSpeaking}
-    {#each dialogue.currDialogueNode.options as option}
+    {#if dialogue.lineIndex < dialogue.currDialogueNode.text.length - 1}
       <button
-        onclick={() => dialogue.goTo(option.next)}
+        onclick={() => dialogue.nextLine()}
         class="block text-blue-500 underline hover:cursor-pointer"
       >
-        > {option.label}</button
+        > Next</button
       >
-    {/each}
+    {:else}
+      {#each dialogue.currDialogueNode.options as option}
+        <button
+          onclick={() => dialogue.goTo(option.next)}
+          class="block text-blue-500 underline hover:cursor-pointer"
+        >
+          > {option.label}</button
+        >
+      {/each}
+    {/if}
 
     {#if dialogue.dialogueHistory.length > 0}
       <button
