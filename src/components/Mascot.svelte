@@ -32,7 +32,7 @@
         onclick={() => dialogue.goBack()}
         class="block text-gray-500 underline hover:cursor-pointer"
       >
-        > back</button
+        {"<"} back</button
       >
     {/if}
   {/if}

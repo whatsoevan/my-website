@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: whatsoevan/my-website
+
+media_folder: /public/media
+public_folder: /media
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Blog
+    folder: src/content/blog
+    create: true
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Description, required: false }
+      - { name: pubDate, label: Publish Date, widget: datetime }
+      - { name: body, label: Body, widget: markdown }
